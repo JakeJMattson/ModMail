@@ -12,7 +12,9 @@ import java.awt.Color
 
 @PrivilegedIntent
 fun main(args: Array<String>) {
-    bot(args.firstOrNull()) {
+    val token = args.firstOrNull() ?: System.getenv("BOT_TOKEN")
+
+    bot(token) {
         data(configFile.path) { Configuration() }
 
         configure {
