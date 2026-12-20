@@ -35,4 +35,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: jakejmattson/modmail:latest
+          tags: ghcr.io/jakejmattson/modmail:latest
