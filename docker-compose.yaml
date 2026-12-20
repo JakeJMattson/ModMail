@@ -1,0 +1,13 @@
+version: '3'
+
+services:
+  bot:
+    container_name: ModMail
+    image: ghcr.io/jakejmattson/modmail:latest
+    volumes:
+      - type: bind
+        source: ./data
+        target: /home/app/data
+    restart: unless-stopped
+    env_file:
+      - .env
