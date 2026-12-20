@@ -3,10 +3,9 @@ version = "4.0.0"
 description = "A report management bot"
 
 plugins {
-    kotlin("jvm") version "1.8.21"
-    kotlin("plugin.serialization") version "1.8.21"
-    id("com.github.johnrengelman.shadow") version "8.1.1"
-    id("com.github.ben-manes.versions") version "0.46.0"
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.serialization") version "2.5.0"
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 repositories {
@@ -27,18 +26,17 @@ tasks {
     }
 
     register<WriteProperties>("writeProperties") {
-        dependsOn(processResources)
         property("name", project.name)
         property("description", project.description.toString())
         property("version", version.toString())
         property("url", "https://github.com/JakeJMattson/ModMail")
-        setOutputFile("src/main/resources/bot.properties")
+        destinationFile = file("src/main/resources/bot.properties")
     }
 
     shadowJar {
         archiveFileName.set("ModMail.jar")
         manifest {
-            attributes("Main-Class" to "me.jakejmattson.modmail.MainKt")
+            attributes["Main-Class"] = "me.jakejmattson.modmail.MainKt"
         }
     }
 }
