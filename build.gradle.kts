@@ -13,7 +13,7 @@ repositories {
 }
 
 dependencies {
-    implementation("me.jakejmattson:DiscordKt:0.24.0")
+    implementation("me.jakejmattson:DiscordKt:0.27.1")
 }
 
 tasks {
